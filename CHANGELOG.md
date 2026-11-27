@@ -37,8 +37,9 @@ All notable changes to ODD2RNG. The releases, with their zip files, are on
 - `tools/release.py` makes the zip, its signature and `SHA256SUMS` in
   `build/release/` (`tools/bundle-zip.py` puts it there too), and
   `tools/zenodo.py` the deposit in `build/zenodo/`; both are published from
-  there and deleted at the end of the release, so nothing is kept in `dist/`
-  any more.
+  there and deleted at the end of the release. Only the zip and the source
+  archive of the deposit (`.tar.gz`) are kept in `dist/`, the newest of
+  each, in place of older ones; the signatures and `SHA256SUMS` are not.
 
 ## 1.3 — 2026-11-21
 

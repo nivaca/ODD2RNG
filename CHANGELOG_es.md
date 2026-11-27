@@ -38,7 +38,9 @@ en [Codeberg](https://codeberg.org/nivaca/ODD2RNG/releases) y
 - `tools/release.py` hace el zip, su firma y `SHA256SUMS` en
   `build/release/` (también allí lo deja `tools/bundle-zip.py`), y
   `tools/zenodo.py` el depósito en `build/zenodo/`; se publican desde allí y
-  se borran al final, así que ya nada queda en `dist/`.
+  se borran al final. En `dist/` solo quedan el zip y el código fuente del
+  depósito (`.tar.gz`), el más nuevo de cada uno, en lugar de los
+  anteriores; las firmas y `SHA256SUMS`, no.
 
 ## 1.3 — 2026-11-21
 
