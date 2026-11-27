@@ -3,8 +3,9 @@
 # This file is part of ODD2RNG. See the LICENSE file for details.
 """Pruebas de lo que tools/release.py guarda en dist/ al final de una versión.
 
-Se guardan el zip y el código fuente del depósito, cada uno en lugar de sus
-versiones anteriores; nada más (ni el .vsix, ni las firmas, ni SHA256SUMS),
+Se guardan el zip (también el del código de la extensión) y el código fuente
+del depósito, cada uno en lugar de sus versiones anteriores; nada más (ni el
+.vsix, ni las firmas, ni SHA256SUMS),
 y lo que no es de otra versión del mismo archivo no se toca.  Todo ocurre en
 una carpeta temporal: nunca en el dist/ del proyecto.
 """
@@ -54,10 +55,22 @@ class KeepInDistTest(unittest.TestCase):
         self.assertEqual((self.dist / "py-schematron-v.2.1.zip").read_text(), "new")
 
     def test_the_vsix_is_not_kept(self):
+        self.dist.mkdir()
+        (self.dist / "py-schematron-vscode-v.0.6.0.zip").write_text("old")
         kept = release.keep_in_dist([self.made("validate-schematron-0.6.1.vsix"),
+                                     self.made("py-schematron-vscode-v.0.6.1.zip"),
                                      self.made("py-schematron-vscode-0.6.1-source.tar.gz")], self.dist)
-        self.assertEqual([p.name for p in kept], ["py-schematron-vscode-0.6.1-source.tar.gz"])
-        self.assertEqual([p.name for p in self.dist.iterdir()], ["py-schematron-vscode-0.6.1-source.tar.gz"])
+        self.assertEqual([p.name for p in kept], ["py-schematron-vscode-v.0.6.1.zip",
+                                                  "py-schematron-vscode-0.6.1-source.tar.gz"])
+        self.assertEqual(sorted(p.name for p in self.dist.iterdir()),
+                         ["py-schematron-vscode-0.6.1-source.tar.gz", "py-schematron-vscode-v.0.6.1.zip"])
+
+    def test_the_extension_publishes_a_zip_of_its_source(self):
+        # La extensión publica el .vsix y, aparte, el zip de su código
+        self.assertEqual([p.name for p in release.VSCode().assets("0.6.1")],
+                         ["validate-schematron-0.6.1.vsix", "py-schematron-vscode-v.0.6.1.zip"])
+        for k in (release.Program(), release.Emacs(), release.Odd2rng()):
+            self.assertEqual(k.assets("1.0"), [k.asset("1.0")])
 
     def test_the_same_version_again_is_replaced(self):
         self.dist.mkdir()
@@ -73,6 +86,7 @@ class KeepInDistTest(unittest.TestCase):
         for name, pattern in (("py-schematron-v.2.1.zip", "py-schematron-v.*.zip"),
                               ("py-schematron.el-v.0.3.0.zip", "py-schematron.el-v.*.zip"),
                               ("ODD2RNG-1.0-source.tar.gz", "ODD2RNG-*-source.tar.gz"),
+                              ("py-schematron-vscode-v.0.6.1.zip", "py-schematron-vscode-v.*.zip"),
                               ("py-schematron-vscode-0.6.1rc1-source.tar.gz",
                                "py-schematron-vscode-*-source.tar.gz")):
             self.assertEqual(release.older_versions(name), pattern)
