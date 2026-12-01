@@ -35,4 +35,4 @@ it.
 | [py-schematron](https://codeberg.org/nivaca/py-schematron) | Checked that the edition gives the same results with the new schema | GPL-3.0-or-later |
 | [GitHub Actions](https://github.com/features/actions): `actions/checkout`, `actions/setup-python` | Run the tests at every push and every Monday | MIT |
 | [Git](https://git-scm.com/) | Clones the TEI Stylesheets for the tests on GitHub, and lists the files of the release zip (`tools/bundle-zip.py`) | GPL-2.0 |
-| [tea](https://gitea.com/gitea/tea) and [GitHub CLI](https://cli.github.com/) (`gh`) | Make the releases on Codeberg and GitHub (`tools/release.py`) | MIT |
+| [GitHub CLI](https://cli.github.com/) (`gh`) | Makes the releases on GitHub (`tools/release.py`; those of Codeberg are made through its API, by `tools/codeberg.py`) | MIT |

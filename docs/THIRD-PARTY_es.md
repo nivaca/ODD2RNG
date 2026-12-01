@@ -35,4 +35,4 @@ Nada de esto hace falta para usar ODD2RNG, y nada se distribuye con él.
 | [py-schematron](https://codeberg.org/nivaca/py-schematron) | Comprobó que la edición da los mismos resultados con el esquema nuevo | GPL-3.0-or-later |
 | [GitHub Actions](https://github.com/features/actions): `actions/checkout`, `actions/setup-python` | Ejecutan las pruebas en cada *push* y cada lunes | MIT |
 | [Git](https://git-scm.com/) | Clona las TEI Stylesheets para las pruebas en GitHub y da la lista de archivos del zip (`tools/bundle-zip.py`) | GPL-2.0 |
-| [tea](https://gitea.com/gitea/tea) y [GitHub CLI](https://cli.github.com/) (`gh`) | Hacen las versiones en Codeberg y GitHub (`tools/release.py`) | MIT |
+| [GitHub CLI](https://cli.github.com/) (`gh`) | Hace las versiones en GitHub (`tools/release.py`; las de Codeberg se hacen por su API, con `tools/codeberg.py`) | MIT |
