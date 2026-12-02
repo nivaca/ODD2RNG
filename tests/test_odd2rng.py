@@ -116,7 +116,7 @@ class TestInformation(Base):
         self.assertEqual(code, 0)
         self.assertRegex(out.splitlines()[0], r"^odd2rng\.py \d+\.\d+$")
         for expected in ("Nicolas Vaughan <nicolasvaughan@proton.me>",
-                         "GNU General Public License", "https://codeberg.org/nivaca/ODD2RNG",
+                         "GNU General Public License", "https://github.com/nivaca/ODD2RNG",
                          "Python:", "saxonche:", str(self.config / "config.toml"),
                          "(does not exist)", "TEI Stylesheets: not found"):
             self.assertIn(expected, out)

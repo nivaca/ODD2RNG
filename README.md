@@ -31,7 +31,7 @@ open-source software it uses, with the licence of each, is listed in
 ## Installation
 
 ```sh
-git clone https://codeberg.org/nivaca/ODD2RNG.git
+git clone https://github.com/nivaca/ODD2RNG.git
 cd ODD2RNG
 python3 -m pip install --user saxonche      # if your python3 does not have it
 python3 odd2rng-install.py --stylesheets ~/dev/TEI/Stylesheets
@@ -142,12 +142,12 @@ every Monday, with a clone of the Stylesheets, so none is skipped.
 
 `python3 tools/release.py` releases the version in `odd2rng.py`, with the
 notes of `CHANGELOG.md`: it runs the tests, makes the zip, tags, pushes to
-Codeberg and GitHub, makes both releases and checks the downloads
+GitHub, makes the release there and checks the downloads
 (`--dry-run` stops before tagging). The zip, its signature and `SHA256SUMS`
 are made in `build/release/`, and the deposit for Zenodo in `build/zenodo/`;
 both are deleted at the end, once everything is published. It is the release
 script of
-[py-schematron](https://codeberg.org/nivaca/py-schematron), which knows
+[py-schematron](https://github.com/nivaca/py-schematron), which knows
 this repository too.
 
 ## License

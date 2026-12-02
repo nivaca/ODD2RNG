@@ -1,10 +1,12 @@
 # Registro de cambios
 
 Los cambios notables de ODD2RNG. Las versiones, con sus archivos zip, están
-en [Codeberg](https://codeberg.org/nivaca/ODD2RNG/releases) y
-[GitHub](https://github.com/nivaca/ODD2RNG/releases).
+en [GitHub](https://github.com/nivaca/ODD2RNG/releases).
 
 ## Sin publicar
+
+- Las versiones se publican solo en GitHub; el repositorio de Codeberg ya no
+  se mantiene al día.
 
 - `tools/zenodo.py`: la descripción del depósito es ahora el README entero
   de la etiqueta, en HTML. El borrador recibe además el colaborador (el

@@ -32,7 +32,7 @@ Nada de esto hace falta para usar ODD2RNG, y nada se distribuye con él.
 | [lxml](https://lxml.de/) | Comprueba el esquema generado frente a un documento válido y otro que no lo es, en las pruebas | BSD-3-Clause |
 | [libxml2](https://gitlab.gnome.org/GNOME/libxml2) y [libxslt](https://gitlab.gnome.org/GNOME/libxslt) | Las bibliotecas en C bajo lxml (incluidas en sus wheels) | MIT |
 | [jing](https://relaxng.org/jclark/jing.html), de James Clark | Validó a mano la edición de SMTrad contra el esquema generado | BSD-3-Clause (Thai Open Source Software Center) |
-| [py-schematron](https://codeberg.org/nivaca/py-schematron) | Comprobó que la edición da los mismos resultados con el esquema nuevo | GPL-3.0-or-later |
+| [py-schematron](https://github.com/nivaca/py-schematron) | Comprobó que la edición da los mismos resultados con el esquema nuevo | GPL-3.0-or-later |
 | [GitHub Actions](https://github.com/features/actions): `actions/checkout`, `actions/setup-python` | Ejecutan las pruebas en cada *push* y cada lunes | MIT |
 | [Git](https://git-scm.com/) | Clona las TEI Stylesheets para las pruebas en GitHub y da la lista de archivos del zip (`tools/bundle-zip.py`) | GPL-2.0 |
-| [GitHub CLI](https://cli.github.com/) (`gh`) | Hace las versiones en GitHub (`tools/release.py`; las de Codeberg se hacen por su API, con `tools/codeberg.py`) | MIT |
+| [GitHub CLI](https://cli.github.com/) (`gh`) | Hace las versiones en GitHub (`tools/release.py`) | MIT |

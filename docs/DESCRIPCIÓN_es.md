@@ -57,6 +57,6 @@ El archivo de configuración tiene ubicaciones previstas para macOS (`~/Library/
 
 ## Ambiente
 
-Fue desarrollado en Fedora Linux 45 con KDE Plasma, con Python 3.15 y SaxonC-HE 13.1 (saxonche), y con git, con repositorios en GitHub y Codeberg.
+Fue desarrollado en Fedora Linux 45 con KDE Plasma, con Python 3.15 y SaxonC-HE 13.1 (saxonche), y con git, con el repositorio en GitHub.
 
 Para usarlo se clona el repositorio o se descomprime el zip de una versión publicada, se instala saxonche (`python3 -m pip install --user saxonche`) y se ejecuta `python3 odd2rng-install.py --stylesheets CARPETA`, que deja la orden `odd2rng.py` en `~/bin` y la configuración en `~/.config/odd2rng/config.toml`. Después basta `odd2rng.py esquema.xml`.

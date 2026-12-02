@@ -237,8 +237,7 @@ transformation makes them, with the TEI Stylesheets and Saxon.
 
 Author:          Nicolas Vaughan <nicolasvaughan@proton.me>
 Licence:         GNU General Public License, version 3 or later
-Code:            https://codeberg.org/nivaca/ODD2RNG
-                 https://github.com/nivaca/ODD2RNG
+Code:            https://github.com/nivaca/ODD2RNG
 
 This script:     {Path(__file__).resolve()}
 Python:          {sys.version.split()[0]} ({sys.executable})

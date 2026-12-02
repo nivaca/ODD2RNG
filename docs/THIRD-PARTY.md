@@ -32,7 +32,7 @@ it.
 | [lxml](https://lxml.de/) | Checks the generated schema against a valid and an invalid document, in the tests | BSD-3-Clause |
 | [libxml2](https://gitlab.gnome.org/GNOME/libxml2) and [libxslt](https://gitlab.gnome.org/GNOME/libxslt) | The C libraries under lxml (included in its wheels) | MIT |
 | [jing](https://relaxng.org/jclark/jing.html), by James Clark | Checked the SMTrad edition against the generated schema, by hand | BSD-3-Clause (Thai Open Source Software Center) |
-| [py-schematron](https://codeberg.org/nivaca/py-schematron) | Checked that the edition gives the same results with the new schema | GPL-3.0-or-later |
+| [py-schematron](https://github.com/nivaca/py-schematron) | Checked that the edition gives the same results with the new schema | GPL-3.0-or-later |
 | [GitHub Actions](https://github.com/features/actions): `actions/checkout`, `actions/setup-python` | Run the tests at every push and every Monday | MIT |
 | [Git](https://git-scm.com/) | Clones the TEI Stylesheets for the tests on GitHub, and lists the files of the release zip (`tools/bundle-zip.py`) | GPL-2.0 |
-| [GitHub CLI](https://cli.github.com/) (`gh`) | Makes the releases on GitHub (`tools/release.py`; those of Codeberg are made through its API, by `tools/codeberg.py`) | MIT |
+| [GitHub CLI](https://cli.github.com/) (`gh`) | Makes the releases on GitHub (`tools/release.py`) | MIT |
