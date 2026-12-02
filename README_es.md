@@ -5,7 +5,7 @@
 **Versión 1.3** (`odd2rng.py --version`)
 
 `odd2rng.py` convierte un ODD de TEI en su esquema RELAX NG desde la línea de
-órdenes. Ejecuta las mismas dos transformaciones, con los mismos parámetros,
+comandos. Ejecuta las mismas dos transformaciones, con los mismos parámetros,
 que el escenario *TEI ODD to RELAX NG XML* de oXygen; con las mismas TEI
 Stylesheets, el esquema que escribe es idéntico al de oXygen salvo por la
 fecha de generación del comentario de cabecera.
@@ -71,7 +71,7 @@ stylesheets = "~/dev/TEI/Stylesheets"
 ```
 
 Una ruta relativa en el archivo se toma desde su carpeta. La línea de
-órdenes prevalece sobre las variables de entorno `TEI_STYLESHEETS` y
+comandos prevalece sobre las variables de entorno `TEI_STYLESHEETS` y
 `TEI_P5SUBSET`, y estas sobre el archivo. `odd2rng.py --show-config` muestra
 el archivo y las ubicaciones en uso.
 

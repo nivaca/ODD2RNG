@@ -17,7 +17,7 @@ Los archivos del proyecto son estos:
 - `tools/bundle-zip.py`: hace el zip de cada versión publicada en `build/release/`, que `tools/release.py` borra al publicarla.
 - `docs/`: las descripciones.
 
-Dónde están las TEI Stylesheets se decide en este orden: la línea de órdenes (`--stylesheets`, `--p5subset`), las variables de entorno `TEI_STYLESHEETS` y `TEI_P5SUBSET`, o el archivo `config.toml` de la carpeta de ajustes del usuario (`~/.config/odd2rng/` en Linux), como en los demás programas del autor. La fuente de TEI puede omitirse: el script la busca en `source/p5subset.xml` dentro de un clon de las Stylesheets, y en `odd/p5subset.xml` junto a la carpeta de hojas de estilo de oXygen.
+Dónde están las TEI Stylesheets se decide en este orden: la línea de comandos (`--stylesheets`, `--p5subset`), las variables de entorno `TEI_STYLESHEETS` y `TEI_P5SUBSET`, o el archivo `config.toml` de la carpeta de ajustes del usuario (`~/.config/odd2rng/` en Linux), como en los demás programas del autor. La fuente de TEI puede omitirse: el script la busca en `source/p5subset.xml` dentro de un clon de las Stylesheets, y en `odd/p5subset.xml` junto a la carpeta de hojas de estilo de oXygen.
 
 ## Implementación
 
@@ -45,7 +45,7 @@ La primera versión tomaba las hojas de estilo de la carpeta de oXygen. Pero el 
 
 El esquema que hace el script se comparó con el de oXygen sobre el ODD de smed, con las TEI Stylesheets de oXygen y con el clon más nuevo: en los dos casos la única diferencia es la fecha de la cabecera. El esquema generado da además los mismos resultados al validar con py-schematron la edición latina de SMTrad, de unas 26 000 líneas, y la edición sigue siendo válida contra él con jing.
 
-El instalador y la configuración se probaron en carpetas desechables (con `ODD2RNG_CONFIG` y `--bin`): una primera instalación y una segunda, un archivo y un enlace ajeno ya presentes, `--force`, `--uninstall`, una ruta relativa en la configuración, un archivo que no es TOML, un ajuste desconocido, una carpeta que no es de las TEI Stylesheets y el orden entre la línea de órdenes, el entorno y el archivo. Una conversión tarda unos cinco segundos.
+El instalador y la configuración se probaron en carpetas desechables (con `ODD2RNG_CONFIG` y `--bin`): una primera instalación y una segunda, un archivo y un enlace ajeno ya presentes, `--force`, `--uninstall`, una ruta relativa en la configuración, un archivo que no es TOML, un ajuste desconocido, una carpeta que no es de las TEI Stylesheets y el orden entre la línea de comandos, el entorno y el archivo. Una conversión tarda unos cinco segundos.
 
 La versión 1.1 convirtió esas comprobaciones en un conjunto de 15 pruebas, que corren en GitHub en cada *push* y cada lunes con un clon recién hecho de las TEI Stylesheets, de modo que un cambio en ellas aparece en menos de una semana. Las pruebas convierten de verdad un ODD pequeño, lo que tarda alrededor de un segundo, y comprueban el esquema con lxml frente a un documento válido y otro que no lo es. La misma versión añadió `--about`, que dice qué Python, qué saxonche, qué archivo de configuración y qué Stylesheets y fuente de TEI usaría el programa.
 
