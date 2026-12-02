@@ -2,7 +2,7 @@
 
 *(English: [README.md](README.md))*
 
-**Versión 1.3** (`odd2rng.py --version`)
+**Versión 1.4** (`odd2rng.py --version`)
 
 `odd2rng.py` convierte un ODD de TEI en su esquema RELAX NG desde la línea de
 comandos. Ejecuta las mismas dos transformaciones, con los mismos parámetros,

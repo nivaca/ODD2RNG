@@ -16,7 +16,7 @@ with what is used to test it, is in `docs/THIRD-PARTY.md`.
 Nicolas Vaughan is Associate Professor of Literature at the School of Arts
 and Humanities of the Universidad de los Andes, Bogotá, Colombia.
 
-Here I explain how it was made, in four stages.
+Here I explain how it was made, in five stages.
 
 
 1. What oXygen does
@@ -94,6 +94,23 @@ says whether `~/bin` is on the PATH and whether `python3` has saxonche.
 It also writes the configuration file, if there is none, with the
 stylesheet folder given to it.  `tools/bundle-zip.py` makes the zip of
 each release from the files that git tracks.
+
+
+5. Signed releases, Zenodo, GitHub only
+---------------------------------------
+
+Version 1.4 changed how the program is released, not what it does: the
+conversion is the same.  `tools/release.py`, a copy of py-schematron's
+script, now signs the zip, a `SHA256SUMS` of it and the tag with the
+project's key, and checks every signature with only the published key
+before anything goes out.  Each release is also deposited on Zenodo,
+with the tree of the tag and its signatures (`tools/zenodo.py`); the zip
+and the deposit are made in `build/` and deleted once published, and
+only the newest zip and source archive stay in `dist/`.  The tests now
+run at once, each file in a process of its own (`tools/test.py`).  And
+the releases are published on GitHub only: the repository on Codeberg
+stays, but it is no longer kept up to date, and the release script lost
+its Codeberg steps.
 
 
 Testing

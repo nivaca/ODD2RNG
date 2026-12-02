@@ -3,10 +3,16 @@
 All notable changes to ODD2RNG. The releases, with their zip files, are on
 [GitHub](https://github.com/nivaca/ODD2RNG/releases).
 
-## Unreleased
+## 1.4 — 2026-12-01
 
 - Releases are published on GitHub only; the Codeberg repository is no
-  longer kept up to date.
+  longer kept up to date, and `tools/release.py` has no Codeberg steps.
+
+- Releases are signed: `tools/release.py` signs the zip, `SHA256SUMS` and
+  the tag with the project's key, checks every signature with only the
+  published key (`packaging/RPM-GPG-KEY-ODD2RNG`), and attaches it all.
+
+- Spanish texts say «línea de comandos» for the command line.
 
 - `tools/zenodo.py`: the description of the deposit is now the whole
   README of the tag, in HTML. The draft also gets the contributor (the

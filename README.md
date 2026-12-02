@@ -2,7 +2,7 @@
 
 *(Español: [README_es.md](README_es.md))*
 
-**Version 1.3** (`odd2rng.py --version`)
+**Version 1.4** (`odd2rng.py --version`)
 
 `odd2rng.py` turns a TEI ODD into its RELAX NG schema from the command line.
 It runs the same two transformations, with the same parameters, as oXygen's
