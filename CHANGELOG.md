@@ -3,6 +3,13 @@
 All notable changes to ODD2RNG. The releases, with their zip files, are on
 [GitHub](https://github.com/nivaca/ODD2RNG/releases).
 
+## Unreleased
+
+- The release script (`tools/release.py`) makes the tag with
+  nicolasvaughan@proton.me, the address of the signing key, as the
+  tagger's, so that GitHub shows the tag as verified; the commits keep
+  their own address.
+
 ## 1.4 — 2026-12-01
 
 - Releases are published on GitHub only; the Codeberg repository is no
