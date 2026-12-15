@@ -5,10 +5,20 @@ en [GitHub](https://github.com/nivaca/ODD2RNG/releases).
 
 ## Sin publicar
 
+- El esquema se escribe con los permisos del archivo que reemplaza, o con
+  los de un archivo nuevo (0o666 menos la umask). Antes quedaba siempre en
+  0o600 y nadie más podía leerlo, porque el archivo temporal donde se
+  escribe primero conserva el modo que le da mkstemp.
+- Un archivo sin `<schemaSpec>` (un documento TEI, no un ODD) se rechaza
+  con un error y código de salida 1; antes daba un `.rng` de 39 bytes, con
+  solo la declaración XML, y código 0. Un resultado sin `<grammar>` ya no
+  reemplaza el esquema.
+- Un esquema anterior que no esté en UTF-8 ya no detiene el programa antes
+  de la conversión: cuenta como cambiado.
 - El guion de publicación (`tools/release.py`) pone la etiqueta con
-  nicolasvaughan@proton.me, la dirección de la clave de firma, como la de
-  quien etiqueta, para que GitHub la muestre como verificada; los commits
-  conservan la suya.
+  nivaca@fastmail.com, la dirección principal de la clave de firma, como
+  la de quien etiqueta, para que GitHub la muestre como verificada; los
+  commits conservan la suya.
 
 ## 1.4 — 2026-12-01
 

@@ -245,6 +245,37 @@ class TestConversion(Base):
                         schema.error_log)
         self.assertFalse(schema.validate(etree.fromstring(document("<div><p>a</p></div>"))))
 
+    def test_permissions_follow_the_umask_and_the_old_file(self):
+        if os.name != "posix":
+            self.skipTest("POSIX permissions")
+        old = os.umask(0o022)
+        try:
+            code, _, err = self.run_script(self.odd)
+            self.assertEqual(code, 0, err)
+            # not mkstemp's 0o600
+            self.assertEqual(self.rng.stat().st_mode & 0o777, 0o644)
+            self.rng.chmod(0o640)
+            code, _, err = self.run_script(self.odd)
+            self.assertEqual(code, 0, err)
+            self.assertEqual(self.rng.stat().st_mode & 0o777, 0o640)
+        finally:
+            os.umask(old)
+
+    def test_a_document_is_not_an_odd(self):
+        self.odd.write_text(document("<p>a</p>"), encoding="utf-8")
+        code, out, err = self.run_script(self.odd)
+        self.assertNotEqual(code, 0)
+        self.assertIn("is not an ODD: it has no <schemaSpec>", err)
+        self.assertFalse(self.rng.exists())
+        self.assertNotIn("It is new", out)
+
+    def test_an_old_schema_that_is_not_utf8(self):
+        self.rng.parent.mkdir()
+        self.rng.write_bytes(b"<grammar>\xe9\xff</grammar>")
+        code, out, err = self.run_script(self.odd)
+        self.assertEqual(code, 0, err)
+        self.assertIn("The schema changed.", out)
+
     def test_a_broken_odd_fails(self):
         self.odd.write_text("<TEI xmlns='http://www.tei-c.org/ns/1.0'><not-closed></TEI>")
         code, _, err = self.run_script(self.odd)

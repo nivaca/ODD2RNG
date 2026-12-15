@@ -60,11 +60,13 @@ import re  # noqa: E402
 import tempfile  # noqa: E402
 import time  # noqa: E402
 import tomllib  # noqa: E402
+import xml.etree.ElementTree as ET  # noqa: E402
 from pathlib import Path  # noqa: E402
 
 __version__ = "1.4"
 
 STAMP = re.compile(r"Schema generated from ODD source [^\n]*")
+RNG_NS = "http://relaxng.org/ns/structure/1.0"
 CONFIG_KEYS = {"stylesheets", "p5subset", "lang"}
 
 
@@ -148,9 +150,46 @@ def find_p5subset(arg, config, stylesheets: Path) -> Path:
 def without_stamp(path: Path) -> str | None:
     """The schema's text without its generation date, or None if absent."""
     try:
-        return STAMP.sub("", path.read_text(encoding="utf-8"))
+        # un archivo previo que no sea UTF-8 solo cuenta como distinto
+        return STAMP.sub("", path.read_text(encoding="utf-8", errors="replace"))
     except FileNotFoundError:
         return None
+
+
+def has_schema_spec(odd: Path) -> bool | None:
+    """Whether the ODD has a schemaSpec: True, False, or None when it
+    cannot be read here (not well-formed, or with entities), and then
+    odd2odd.xsl is left to judge it."""
+    try:
+        for _, el in ET.iterparse(odd, events=("start",)):
+            # con espacio de nombres o sin él
+            if el.tag.rpartition("}")[2] == "schemaSpec":
+                return True
+        return False
+    except ET.ParseError:
+        return None
+
+
+def is_grammar(path: Path) -> bool:
+    """Whether the file is a RELAX NG schema: its root is rng:grammar."""
+    try:
+        for _, el in ET.iterparse(path, events=("start",)):
+            return el.tag == f"{{{RNG_NS}}}grammar"
+    except ET.ParseError:
+        pass
+    return False
+
+
+def new_file_mode(out: Path) -> int:
+    """The permissions for the schema: those of the file it replaces, or
+    the usual ones for a new file (0o666 less the umask).  A temporary
+    file from mkstemp is 0o600, and os.replace would keep that."""
+    try:
+        return out.stat().st_mode & 0o7777
+    except FileNotFoundError:
+        umask = os.umask(0)          # (la única forma de leerla es cambiarla)
+        os.umask(umask)
+        return 0o666 & ~umask
 
 
 def generate(odd: Path, out: Path, stylesheets: Path, p5subset: Path, lang: str):
@@ -188,6 +227,11 @@ def generate(odd: Path, out: Path, stylesheets: Path, p5subset: Path, lang: str)
                        "logoFile": "_slidelogo.png", "summaryDoc": "false",
                        "displayMode": "rnc", "directory": str(out.parent)},
                       expanded, Path(partial))
+            # Sin <grammar> no hay esquema: el anterior se queda como está.
+            if not is_grammar(Path(partial)):
+                sys.exit(f"{odd.name} gave no RELAX NG schema (no <grammar> in the "
+                         f"result); {out.name} was left as it was.")
+            os.chmod(partial, new_file_mode(out))
             os.replace(partial, out)
         finally:
             if os.path.exists(partial):
@@ -282,6 +326,9 @@ def main(argv=None):
     odd = args.odd.expanduser().resolve()
     if not odd.is_file():
         sys.exit(f"No such ODD: {odd}")
+    # a TEI document, not an ODD: say so before running the stylesheets
+    if has_schema_spec(odd) is False:
+        sys.exit(f"{odd} is not an ODD: it has no <schemaSpec>.")
     out = (args.output.expanduser().resolve() if args.output
            else odd.parent / "out" / (odd.stem + ".rng"))
     stylesheets = find_stylesheets(args.stylesheets, config)

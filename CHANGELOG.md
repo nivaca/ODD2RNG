@@ -5,8 +5,18 @@ All notable changes to ODD2RNG. The releases, with their zip files, are on
 
 ## Unreleased
 
+- The schema is written with the permissions of the file it replaces, or
+  those of a new file (0o666 less the umask); it was always 0o600, so
+  that no one else could read it, because the temporary file it is first
+  written to keeps mkstemp's mode.
+- A file without a `<schemaSpec>` (a TEI document, not an ODD) is refused
+  with an error and exit code 1; it used to give a 39-byte `.rng` with
+  only the XML declaration, and exit code 0. A result without a
+  `<grammar>` no longer replaces the schema either.
+- A previous schema that is not UTF-8 no longer stops the script before
+  the conversion; it counts as changed.
 - The release script (`tools/release.py`) makes the tag with
-  nicolasvaughan@proton.me, the address of the signing key, as the
+  nivaca@fastmail.com, the primary address of the signing key, as the
   tagger's, so that GitHub shows the tag as verified; the commits keep
   their own address.
 
