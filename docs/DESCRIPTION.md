@@ -16,7 +16,7 @@ with what is used to test it, is in `docs/THIRD-PARTY.md`.
 Nicolas Vaughan is Associate Professor of Literature at the School of Arts
 and Humanities of the Universidad de los Andes, Bogotá, Colombia.
 
-Here I explain how it was made, in five stages.
+Here I explain how it was made, in six stages.
 
 
 1. What oXygen does
@@ -112,6 +112,35 @@ the releases are published on GitHub only: the repository on Codeberg
 stays, but it is no longer kept up to date, and the release script lost
 its Codeberg steps.
 
+
+6. Safer output
+---------------
+
+Version 1.5 came from using the program every day from Emacs, through
+py-schematron.el, which now makes the schema again when the ODD is newer.
+Three things went wrong there.  The schema was always readable only by
+me: it is first written to a temporary file, which `mkstemp` makes with
+mode 600, and `os.replace` keeps that mode.  Now the new file takes the
+permissions of the one it replaces, or those the umask gives a new
+file.  Then, a TEI document given by mistake for the ODD produced a
+"schema" of 39 bytes, only the XML declaration, and the script said "It
+is new" and ended without error.  Now a file without `<schemaSpec>` is
+refused before the stylesheets run, and a result without a RELAX NG
+`<grammar>` never replaces the schema.  And every conversion rewrote the
+schema even when nothing but its date had changed, so git showed a
+change after each one.  Now the old file stays as it was, and only its
+time is brought up to now, so that whoever compares the dates of the ODD
+and the schema still finds the schema up to date.  A previous schema not
+in UTF-8 no longer stops the script, and the program's docstring and
+comments are now mostly in Spanish.
+
+The same evening a new clone of the TEI Stylesheets, from their
+development branch, made a broken schema of the SMTrad ODD: the
+attribute `type` twice in att.entryLike.  The cause was not the script,
+which with the released Stylesheets 7.61.0 makes the same schema as
+oXygen, but the Stylesheets' new way of reading `attRef`, which fails
+with any P5 source older than 4.11.0; I reported it to the TEI
+(TEIC/Stylesheets#831).  Since then I keep the clone on a released tag.
 
 Testing
 -------

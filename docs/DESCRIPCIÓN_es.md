@@ -1,4 +1,4 @@
-# ODD2RNG 1.4: descripción
+# ODD2RNG 1.5: descripción
 
 ## Análisis
 
@@ -49,6 +49,8 @@ El instalador y la configuración se probaron en carpetas desechables (con `ODD2
 
 La versión 1.1 convirtió esas comprobaciones en un conjunto de 15 pruebas, que corren en GitHub en cada *push* y cada lunes con un clon recién hecho de las TEI Stylesheets, de modo que un cambio en ellas aparece en menos de una semana. Las pruebas convierten de verdad un ODD pequeño, lo que tarda alrededor de un segundo, y comprueban el esquema con lxml frente a un documento válido y otro que no lo es. La misma versión añadió `--about`, que dice qué Python, qué saxonche, qué archivo de configuración y qué Stylesheets y fuente de TEI usaría el programa.
 
+
+Desde la versión 1.5 el esquema nuevo conserva los permisos del que reemplaza (antes quedaba siempre en 600, como el archivo temporal donde se escribe); un archivo sin `<schemaSpec>` se rechaza antes de correr las hojas de estilo, y un resultado sin `<grammar>` no reemplaza el esquema; y si este solo cambió en la fecha, el archivo anterior se queda como estaba y solo se le pone la hora de ahora, de modo que git no ve cambios. Las pruebas son ahora 45, en tres archivos. Con las TEI Stylesheets de la rama de desarrollo (7.62.0a), cualquier ODD con una fuente de P5 anterior a la 4.11.0 da un esquema roto, por un cambio en la lectura de `attRef`; se informó a TEI (TEIC/Stylesheets#831), y conviene usar una versión publicada.
 ## Plataforma
 
 Funciona en Linux. Necesita Python 3.15 o superior con saxonche, las TEI Stylesheets (un clon del repositorio del Consorcio TEI o la copia de oXygen) y la fuente de TEI, `p5subset.xml`, que viene en un clon de las Stylesheets y en oXygen, y también se puede descargar del sitio de TEI. No necesita oXygen ni Java.
