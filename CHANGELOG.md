@@ -5,6 +5,11 @@ All notable changes to ODD2RNG. The releases, with their zip files, are on
 
 ## Unreleased
 
+- When the new schema differs from the old one only in its generation
+  date, the old file is kept as it was, with the time of now: git sees no
+  change, and the schema is still newer than the ODD. The script says
+  "Kept …" instead of "Wrote …".
+- The module's docstring is in Spanish, and the code has more comments.
 - The schema is written with the permissions of the file it replaces, or
   those of a new file (0o666 less the umask); it was always 0o600, so
   that no one else could read it, because the temporary file it is first

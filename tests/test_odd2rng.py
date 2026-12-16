@@ -217,9 +217,17 @@ class TestConversion(Base):
         self.assertEqual(sorted(p.name for p in self.dir.iterdir()),
                          ["config", "out", "tiny.xml"])
         self.assertEqual([p.name for p in self.rng.parent.iterdir()], ["tiny.rng"])
+        # the same schema again: the file is kept, with the time of now
+        before = self.rng.read_bytes()
+        old = self.rng.stat().st_mtime - 100
+        os.utime(self.rng, (old, old))
         code, out, err = self.run_script(self.odd)
         self.assertEqual(code, 0, err)
-        self.assertIn("Unchanged apart from the generation date.", out)
+        self.assertIn("Unchanged apart from the generation date", out)
+        self.assertIn("Kept ", out)
+        self.assertEqual(self.rng.read_bytes(), before)
+        self.assertGreater(self.rng.stat().st_mtime, old + 50)
+        self.assertEqual([p.name for p in self.rng.parent.iterdir()], ["tiny.rng"])
 
     def test_output_option_and_change(self):
         target = self.dir / "elsewhere" / "s.rng"

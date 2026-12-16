@@ -2,50 +2,54 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Nicolas Vaughan <nicolasvaughan@proton.me>
 # This file is part of ODD2RNG. See the LICENSE file for details.
-"""Generate the RELAX NG schema from a TEI ODD, as oXygen's "TEI ODD to
-RELAX NG XML" transformation does.
+"""Genera el esquema RELAX NG de un ODD de TEI, como la transformación “TEI ODD to
+RELAX NG XML” de oXygen.
 
-    odd2rng.py ODD [-o OUT] [--stylesheets DIR] [--p5subset FILE] [--lang LANG]
+    odd2rng.py ODD [-o RNG] [--stylesheets CARPETA] [--p5subset ARCHIVO] [--lang IDIOMA]
     odd2rng.py --show-config
     odd2rng.py --about
 
-For example, odd2rng.py smed-schema.xml writes out/smed-schema.rng next to
-the ODD, where oXygen writes it.
+Por ejemplo, odd2rng.py smed-schema.xml escribe out/smed-schema.rng junto al
+ODD, donde lo escribe oXygen.
 
-The two steps are oXygen's own (stylesheet/rng/build-to.xml in its TEI
-framework), with the same parameters:
+Los dos pasos son los de oXygen (stylesheet/rng/build-to.xml en su marco de
+TEI), con los mismos parámetros:
 
-1. odds/odd2odd.xsl expands the ODD against the TEI source, p5subset.xml;
-2. profiles/default/rng/to.xsl (which imports odds/odd2relax.xsl) turns the
-   expanded ODD into RELAX NG.
+1. odds/odd2odd.xsl expande el ODD con la fuente de TEI, p5subset.xml;
+2. profiles/default/rng/to.xsl (que importa odds/odd2relax.xsl) convierte el
+   ODD expandido en RELAX NG.
 
-With the same TEI Stylesheets and TEI source as oXygen, the result is
-identical to oXygen's except for the date in its header comment ("Schema
-generated from ODD source ...").
+Con las mismas TEI Stylesheets y la misma fuente que oXygen, el resultado es
+idéntico al suyo, salvo por la fecha de su comentario inicial (“Schema
+generated from ODD source ...”).
 
-Where the TEI Stylesheets are, in this order: --stylesheets, the
-environment variable TEI_STYLESHEETS, or `stylesheets` in the configuration
-file.  The TEI source likewise: --p5subset, TEI_P5SUBSET, `p5subset` in the
-configuration file, or else source/p5subset.xml in a Stylesheets checkout
-(or odd/p5subset.xml beside oXygen's stylesheet folder).  The configuration
-file is config.toml in the settings folder ($ODD2RNG_CONFIG names another):
+Dónde están las TEI Stylesheets, en este orden: --stylesheets, la variable de
+entorno TEI_STYLESHEETS o `stylesheets` en el archivo de configuración.  La
+fuente de TEI, igual: --p5subset, TEI_P5SUBSET, `p5subset` en el archivo de
+configuración, o si no source/p5subset.xml en una copia de las Stylesheets (u
+odd/p5subset.xml junto a la carpeta stylesheet de oXygen).  El archivo de
+configuración es config.toml en la carpeta de ajustes ($ODD2RNG_CONFIG nombra
+otra):
 
-    Linux     $XDG_CONFIG_HOME/odd2rng/config.toml (usually ~/.config)
+    Linux     $XDG_CONFIG_HOME/odd2rng/config.toml (casi siempre ~/.config)
     macOS     ~/Library/Application Support/odd2rng/config.toml
     Windows   %APPDATA%\\odd2rng\\config.toml
 
-for example:
+por ejemplo:
 
     stylesheets = "~/dev/TEI/Stylesheets"
     # p5subset = "~/dev/TEI/Stylesheets/source/p5subset.xml"
     # lang = "en"
 
-Unlike oXygen, the expanded ODD goes to a temporary folder, not next to the
-ODD, and the schema is written atomically (to a temporary file that then
-replaces it), so an editor or validator never reads it half-written.  At the
-end the script says whether the schema changed apart from that date.
+A diferencia de oXygen, el ODD expandido va a una carpeta temporal, no junto
+al ODD, y el esquema se escribe de forma atómica (en un archivo temporal que
+luego lo reemplaza), así que ningún editor ni validador lo lee a medio
+escribir; el archivo nuevo conserva los permisos del que reemplaza.  Si el
+esquema no cambió más que en esa fecha, el anterior se queda como estaba y
+solo se le pone la hora de ahora: git no ve ningún cambio, y quien compare
+fechas lo sabe al día.  Un archivo sin <schemaSpec> no es un ODD y se rechaza.
 
-Needs Python 3.15 or later with saxonche (pip install saxonche).
+Necesita Python 3.15 o posterior, con saxonche (pip install saxonche).
 """
 
 import sys
@@ -65,8 +69,10 @@ from pathlib import Path  # noqa: E402
 
 __version__ = "1.4"
 
+# la línea con la fecha de generación, que cambia en cada conversión
 STAMP = re.compile(r"Schema generated from ODD source [^\n]*")
 RNG_NS = "http://relaxng.org/ns/structure/1.0"
+# the only settings config.toml may have
 CONFIG_KEYS = {"stylesheets", "p5subset", "lang"}
 
 
@@ -74,6 +80,7 @@ def config_dir() -> Path:
     """The settings folder: $ODD2RNG_CONFIG, else the system's usual one."""
     if os.environ.get("ODD2RNG_CONFIG"):
         return Path(os.environ["ODD2RNG_CONFIG"]).expanduser()
+    # la carpeta habitual de cada sistema
     if sys.platform == "win32":
         base = Path(os.environ.get("APPDATA") or Path.home() / "AppData" / "Roaming")
     elif sys.platform == "darwin":
@@ -97,6 +104,7 @@ def load_config() -> dict:
         return {}
     except tomllib.TOMLDecodeError as e:
         sys.exit(f"{path} is not valid TOML: {e}")
+    # una errata en un nombre no debe pasar en silencio
     unknown = set(data) - CONFIG_KEYS
     if unknown:
         sys.exit(f"{path}: unknown setting(s) {', '.join(sorted(unknown))}; "
@@ -119,6 +127,7 @@ def sources(arg, env_var, config, key):
 
 
 def find_stylesheets(arg, config) -> Path:
+    # la primera fuente que dé un valor manda, aunque sea errónea
     for d, origin in sources(arg, "TEI_STYLESHEETS", config, "stylesheets"):
         if not (d / "odds/odd2odd.xsl").is_file():
             sys.exit(f"{d} (from {origin}) is not a TEI Stylesheets folder: "
@@ -136,6 +145,7 @@ def find_p5subset(arg, config, stylesheets: Path) -> Path:
         if not f.is_file():
             sys.exit(f"{f} (from {origin}) does not exist.")
         return f.resolve()
+    # sin valor dado, se busca donde suele estar
     candidates = [stylesheets / "source/p5subset.xml",        # a Stylesheets checkout
                   stylesheets.parent / "odd/p5subset.xml"]    # oXygen's layout
     for f in candidates:
@@ -192,10 +202,13 @@ def new_file_mode(out: Path) -> int:
         return 0o666 & ~umask
 
 
-def generate(odd: Path, out: Path, stylesheets: Path, p5subset: Path, lang: str):
+def generate(odd: Path, out: Path, stylesheets: Path, p5subset: Path, lang: str) -> bool:
+    """Make OUT from ODD; return False when OUT was kept, because the new
+    schema differs from it only in the generation date."""
     from saxonche import PySaxonApiError, PySaxonProcessor
 
     def transform(proc, xslt, stylesheet, params, source, target):
+        # cada hoja se compila de nuevo: odd2odd y to.xsl no comparten nada
         try:
             exe = xslt.compile_stylesheet(stylesheet_file=str(stylesheet))
             for name, value in params.items():
@@ -208,6 +221,7 @@ def generate(odd: Path, out: Path, stylesheets: Path, p5subset: Path, lang: str)
 
     with PySaxonProcessor(license=False) as proc, \
             tempfile.TemporaryDirectory(prefix="odd2rng-") as tmp:
+        # un ODD puede traer partes suyas con xi:include
         proc.set_configuration_property("http://saxon.sf.net/feature/xinclude-aware", "true")
         xslt = proc.new_xslt30_processor()
         expanded = Path(tmp) / (odd.name + ".processedodd")
@@ -218,6 +232,7 @@ def generate(odd: Path, out: Path, stylesheets: Path, p5subset: Path, lang: str)
                   odd, expanded)
         print(f"Generating RELAX NG with {stylesheets} ...", flush=True)
         out.parent.mkdir(parents=True, exist_ok=True)
+        # the temporary file sits beside the schema, so that os.replace is atomic
         fd, partial = tempfile.mkstemp(prefix=out.name + ".", suffix=".tmp", dir=out.parent)
         os.close(fd)
         try:
@@ -231,8 +246,14 @@ def generate(odd: Path, out: Path, stylesheets: Path, p5subset: Path, lang: str)
             if not is_grammar(Path(partial)):
                 sys.exit(f"{odd.name} gave no RELAX NG schema (no <grammar> in the "
                          f"result); {out.name} was left as it was.")
+            # Solo cambió la fecha: el archivo anterior se queda (git no ve
+            # cambios) y se le pone la hora de ahora, como recién escrito.
+            if without_stamp(Path(partial)) == without_stamp(out):
+                os.utime(out)
+                return False
             os.chmod(partial, new_file_mode(out))
             os.replace(partial, out)
+            return True
         finally:
             if os.path.exists(partial):
                 os.unlink(partial)
@@ -313,6 +334,7 @@ def main(argv=None):
                         help="what this program is, whose, its licence and where it lives, "
                              "and what it runs with here; then exit")
     args = parser.parse_args(argv)
+    # --about funciona aun con un archivo de configuración roto
     if args.about:
         print(about(args))
         return
@@ -329,23 +351,25 @@ def main(argv=None):
     # a TEI document, not an ODD: say so before running the stylesheets
     if has_schema_spec(odd) is False:
         sys.exit(f"{odd} is not an ODD: it has no <schemaSpec>.")
+    # where oXygen writes it, unless -o says otherwise
     out = (args.output.expanduser().resolve() if args.output
            else odd.parent / "out" / (odd.stem + ".rng"))
     stylesheets = find_stylesheets(args.stylesheets, config)
     p5subset = find_p5subset(args.p5subset, config, stylesheets)
     lang = args.lang or config.get("lang") or "en"
 
-    before = without_stamp(out)
+    new = not out.exists()
     start = time.perf_counter()
-    generate(odd, out, stylesheets, p5subset, lang)
-    after = without_stamp(out)
-    print(f"Wrote {out} ({out.stat().st_size // 1024} KB, {time.perf_counter() - start:.1f} s).")
-    if before is None:
-        print("It is new.")
-    elif before == after:
-        print("Unchanged apart from the generation date.")
-    else:
-        print("The schema changed.")
+    written = generate(odd, out, stylesheets, p5subset, lang)
+    size, seconds = out.stat().st_size // 1024, time.perf_counter() - start
+    if not written:
+        print(f"Kept {out} ({size} KB, {seconds:.1f} s).")
+        print("Unchanged apart from the generation date: the file was left as it was, "
+              "with the time of now.")
+        return
+    print(f"Wrote {out} ({size} KB, {seconds:.1f} s).")
+    # (nuevo, o distinto en algo más que la fecha)
+    print("It is new." if new else "The schema changed.")
 
 
 if __name__ == "__main__":

@@ -5,6 +5,12 @@ en [GitHub](https://github.com/nivaca/ODD2RNG/releases).
 
 ## Sin publicar
 
+- Si el esquema nuevo solo difiere del anterior en la fecha de
+  generación, el archivo anterior se queda como estaba, con la hora de
+  ahora: git no ve ningún cambio, y el esquema sigue siendo más reciente
+  que el ODD. El programa dice “Kept …” en lugar de “Wrote …”.
+- La documentación del módulo está en español, y el código tiene más
+  comentarios.
 - El esquema se escribe con los permisos del archivo que reemplaza, o con
   los de un archivo nuevo (0o666 menos la umask). Antes quedaba siempre en
   0o600 y nadie más podía leerlo, porque el archivo temporal donde se
