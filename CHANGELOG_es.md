@@ -5,6 +5,8 @@ en [GitHub](https://github.com/nivaca/ODD2RNG/releases).
 
 ## Sin publicar
 
+## 1.5 — 2026-12-15
+
 - Si el esquema nuevo solo difiere del anterior en la fecha de
   generación, el archivo anterior se queda como estaba, con la hora de
   ahora: git no ve ningún cambio, y el esquema sigue siendo más reciente

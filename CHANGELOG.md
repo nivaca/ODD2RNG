@@ -5,6 +5,8 @@ All notable changes to ODD2RNG. The releases, with their zip files, are on
 
 ## Unreleased
 
+## 1.5 — 2026-12-15
+
 - When the new schema differs from the old one only in its generation
   date, the old file is kept as it was, with the time of now: git sees no
   change, and the schema is still newer than the ODD. The script says

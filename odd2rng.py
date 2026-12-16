@@ -67,7 +67,7 @@ import tomllib  # noqa: E402
 import xml.etree.ElementTree as ET  # noqa: E402
 from pathlib import Path  # noqa: E402
 
-__version__ = "1.4"
+__version__ = "1.5"
 
 # la línea con la fecha de generación, que cambia en cada conversión
 STAMP = re.compile(r"Schema generated from ODD source [^\n]*")
