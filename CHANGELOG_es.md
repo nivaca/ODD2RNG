@@ -5,6 +5,13 @@ en [GitHub](https://github.com/nivaca/ODD2RNG/releases).
 
 ## Sin publicar
 
+- El depósito de Zenodo lleva el código de la etiqueta en un `.zip`
+  (`ODD2RNG-VERSIÓN-source.zip`, hecho con `git archive`), con su firma, un
+  `SHA256SUMS` firmado y la clave pública; antes era un `.tar.gz`. `dist/`
+  ya no guarda una copia: el ZIP de la versión, que se guarda allí, tiene
+  los mismos archivos. `tools/zenodo.py` sigue aceptando un depósito con
+  `.tar.gz`, como los borradores de antes.
+
 ## 1.5 — 2026-12-15
 
 - Si el esquema nuevo solo difiere del anterior en la fecha de

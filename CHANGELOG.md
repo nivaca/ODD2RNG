@@ -5,6 +5,13 @@ All notable changes to ODD2RNG. The releases, with their zip files, are on
 
 ## Unreleased
 
+- The Zenodo deposit holds the source of the tag as a `.zip`
+  (`ODD2RNG-VERSION-source.zip`, made by `git archive`), with its signature,
+  a signed `SHA256SUMS` and the public key; before, it was a `.tar.gz`.
+  `dist/` no longer keeps a copy of it: the ZIP of the release, kept there,
+  has the same files. `tools/zenodo.py` still takes a deposit with a
+  `.tar.gz`, as older drafts have.
+
 ## 1.5 — 2026-12-15
 
 - When the new schema differs from the old one only in its generation
