@@ -29,10 +29,8 @@ All notable changes to ODD2RNG. The releases, with their zip files, are on
   `<grammar>` no longer replaces the schema either.
 - A previous schema that is not UTF-8 no longer stops the script before
   the conversion; it counts as changed.
-- The release script (`tools/release.py`) makes the tag with
-  nivaca@fastmail.com, the primary address of the signing key, as the
-  tagger's, so that GitHub shows the tag as verified; the commits keep
-  their own address.
+- The release script (`tools/release.py`) makes the tag with the address of
+  the signing key as the tagger's, so that GitHub shows the tag as verified.
 
 ## 1.4 — 2026-12-01
 

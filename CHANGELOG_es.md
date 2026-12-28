@@ -30,10 +30,9 @@ en [GitHub](https://github.com/nivaca/ODD2RNG/releases).
   reemplaza el esquema.
 - Un esquema anterior que no esté en UTF-8 ya no detiene el programa antes
   de la conversión: cuenta como cambiado.
-- El guion de publicación (`tools/release.py`) pone la etiqueta con
-  nivaca@fastmail.com, la dirección principal de la clave de firma, como
-  la de quien etiqueta, para que GitHub la muestre como verificada; los
-  commits conservan la suya.
+- El guion de publicación (`tools/release.py`) pone la etiqueta con la
+  dirección de la clave de firma como la de quien etiqueta, para que GitHub
+  la muestre como verificada.
 
 ## 1.4 — 2026-12-01
 
