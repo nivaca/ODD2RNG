@@ -13,7 +13,7 @@ Con qué corre el programa
 
 | Software | Para qué se usa | Licencia |
 |---|---|---|
-| [Python](https://www.python.org/) 3.15 o posterior, con su biblioteca estándar (`tomllib` lee el archivo de configuración) | El lenguaje de `odd2rng.py` y `odd2rng-install.py` | Python Software Foundation License (PSF-2.0) |
+| [Python](https://www.python.org/) 3.14 o posterior, con su biblioteca estándar (`tomllib` lee el archivo de configuración) | El lenguaje de `odd2rng.py` y `odd2rng-install.py` | Python Software Foundation License (PSF-2.0) |
 | [saxonche](https://pypi.org/project/saxonche/) (SaxonC-HE, de Saxonica) | Ejecuta las dos transformaciones XSLT, `odd2odd.xsl` y `to.xsl`, con XInclude | Mozilla Public License 2.0 (MPL-2.0) |
 | [TEI Stylesheets](https://github.com/TEIC/Stylesheets): `odds/odd2odd.xsl`, `profiles/default/rng/to.xsl`, `odds/odd2relax.xsl` y las hojas que importan | Expanden el ODD y lo convierten en RELAX NG.  No se distribuyen con ODD2RNG: el usuario indica una copia, la de oXygen o un clon | Doble licencia: BSD-2-Clause o Creative Commons Atribución-CompartirIgual 3.0 (CC-BY-SA-3.0), a elección del usuario |
 | La fuente de [TEI P5](https://github.com/TEIC/TEI), `p5subset.xml` | Las Guías de TEI contra las que se expande el ODD; viene con las TEI Stylesheets o se indica aparte | Doble licencia: BSD-2-Clause o Creative Commons Atribución 3.0 (CC-BY-3.0) |

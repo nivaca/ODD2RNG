@@ -32,8 +32,8 @@ administrator rights are needed.
 
 import sys
 
-if sys.version_info < (3, 15):
-    sys.exit(f"odd2rng-install.py needs Python 3.15 or later; this is "
+if sys.version_info < (3, 14):
+    sys.exit(f"odd2rng-install.py needs Python 3.14 or later; this is "
              f"Python {sys.version.split()[0]}.")
 
 import argparse  # noqa: E402
@@ -141,7 +141,7 @@ def check_python():
     """The interpreter the script's first line (#!/usr/bin/env python3) finds."""
     python = shutil.which("python3")
     if not python:
-        say("\nNote: there is no python3 on the PATH; the script needs one (3.15 or later).")
+        say("\nNote: there is no python3 on the PATH; the script needs one (3.14 or later).")
         return
     probe = subprocess.run([python, "-c", "import sys, saxonche; "
                             "print(sys.version.split()[0])"], capture_output=True, text=True)

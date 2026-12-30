@@ -20,7 +20,7 @@ software libre que usa, con la licencia de cada uno, está en
 
 ## Requisitos
 
-- Python 3.15 o posterior, con la biblioteca `saxonche` (Saxon para Python).
+- Python 3.14 o posterior, con la biblioteca `saxonche` (Saxon para Python).
 - Las [TEI Stylesheets](https://github.com/TEIC/Stylesheets): un clon del
   repositorio, o la copia que trae oXygen
   (`frameworks/tei/xml/tei/stylesheet`).

@@ -49,13 +49,13 @@ esquema no cambió más que en esa fecha, el anterior se queda como estaba y
 solo se le pone la hora de ahora: git no ve ningún cambio, y quien compare
 fechas lo sabe al día.  Un archivo sin <schemaSpec> no es un ODD y se rechaza.
 
-Necesita Python 3.15 o posterior, con saxonche (pip install saxonche).
+Necesita Python 3.14 o posterior, con saxonche (pip install saxonche).
 """
 
 import sys
 
-if sys.version_info < (3, 15):
-    sys.exit(f"odd2rng.py needs Python 3.15 or later; this is "
+if sys.version_info < (3, 14):
+    sys.exit(f"odd2rng.py needs Python 3.14 or later; this is "
              f"Python {sys.version.split()[0]}.")
 
 import argparse  # noqa: E402
