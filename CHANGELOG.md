@@ -3,7 +3,7 @@
 All notable changes to ODD2RNG. The releases, with their zip files, are on
 [GitHub](https://github.com/nivaca/ODD2RNG/releases).
 
-## Unreleased
+## 1.6 — 2026-12-29
 
 - Python 3.14 or later is enough (it was 3.15), for `odd2rng.py`, its
   installer and the release script.
