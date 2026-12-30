@@ -5,6 +5,8 @@ en [GitHub](https://github.com/nivaca/ODD2RNG/releases).
 
 ## Sin publicar
 
+- El script de publicación (`tools/release.py`) corre con Python 3.14 o
+  posterior (antes pedía 3.15).
 - El depósito de Zenodo lleva el código de la etiqueta en un `.zip`
   (`ODD2RNG-VERSIÓN-source.zip`, hecho con `git archive`), con su firma, un
   `SHA256SUMS` firmado y la clave pública; antes era un `.tar.gz`. `dist/`

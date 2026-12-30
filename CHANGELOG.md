@@ -5,6 +5,8 @@ All notable changes to ODD2RNG. The releases, with their zip files, are on
 
 ## Unreleased
 
+- The release script (`tools/release.py`) runs on Python 3.14 or later (it
+  asked for 3.15).
 - The Zenodo deposit holds the source of the tag as a `.zip`
   (`ODD2RNG-VERSION-source.zip`, made by `git archive`), with its signature,
   a signed `SHA256SUMS` and the public key; before, it was a `.tar.gz`.
