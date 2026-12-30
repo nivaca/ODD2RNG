@@ -1,4 +1,4 @@
-# ODD2RNG 1.5: descripción
+# ODD2RNG 1.6: descripción
 
 ## Análisis
 
@@ -56,6 +56,8 @@ Desde la versión 1.5 el esquema nuevo conserva los permisos del que reemplaza (
 Funciona en Linux. Necesita Python 3.14 o superior con saxonche, las TEI Stylesheets (un clon del repositorio del Consorcio TEI o la copia de oXygen) y la fuente de TEI, `p5subset.xml`, que viene en un clon de las Stylesheets y en oXygen, y también se puede descargar del sitio de TEI. No necesita oXygen ni Java.
 
 El archivo de configuración tiene ubicaciones previstas para macOS (`~/Library/Application Support/odd2rng/`) y Windows (`%APPDATA%\odd2rng\`), pero allí no se ha probado. No necesita internet.
+
+Hasta la versión 1.5 pedía Python 3.15; desde la 1.6 basta la 3.14, y las pruebas pasan con las dos.
 
 ## Ambiente
 

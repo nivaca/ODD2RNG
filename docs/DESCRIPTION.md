@@ -16,7 +16,7 @@ with what is used to test it, is in `docs/THIRD-PARTY.md`.
 Nicolas Vaughan is Associate Professor of Literature at the School of Arts
 and Humanities of the Universidad de los Andes, Bogotá, Colombia.
 
-Here I explain how it was made, in six stages.
+Here I explain how it was made, in seven stages.
 
 
 1. What oXygen does
@@ -141,6 +141,14 @@ which with the released Stylesheets 7.61.0 makes the same schema as
 oXygen, but the Stylesheets' new way of reading `attRef`, which fails
 with any P5 source older than 4.11.0; I reported it to the TEI
 (TEIC/Stylesheets#831).  Since then I keep the clone on a released tag.
+
+7. Python 3.14 is enough
+------------------------
+
+The script asked for Python 3.15 from its first version, but nothing in
+it needs so new a Python.  Since 1.6 it asks for 3.14, the minimum of my
+other projects, and the same holds for its installer and for
+`tools/release.py`.  The whole test suite passes with both versions.
 
 Testing
 -------
