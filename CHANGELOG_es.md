@@ -5,7 +5,7 @@ en [GitHub](https://github.com/nivaca/ODD2RNG/releases).
 
 ## 1.6.1 — 2027-01-01
 
-- La documentación, revisada en español y en inglés: redacción más llana, y
+- La documentación, revisada en español y en inglés: redacción más sucinta, y
   comillas “ ” en español. El programa funciona como en la 1.6.
 
 ## 1.6 — 2026-12-29
