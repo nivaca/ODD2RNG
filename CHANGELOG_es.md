@@ -3,6 +3,11 @@
 Los cambios notables de ODD2RNG. Las versiones, con sus archivos zip, están
 en [GitHub](https://github.com/nivaca/ODD2RNG/releases).
 
+## 1.6.1 — 2027-01-01
+
+- La documentación, revisada en español y en inglés: redacción más llana, y
+  comillas “ ” en español. El programa funciona como en la 1.6.
+
 ## 1.6 — 2026-12-29
 
 - Basta Python 3.14 o posterior (antes, 3.15), para `odd2rng.py`, su
@@ -46,7 +51,7 @@ en [GitHub](https://github.com/nivaca/ODD2RNG/releases).
   con solo la clave publicada (`packaging/RPM-GPG-KEY-ODD2RNG`) y lo adjunta
   todo.
 
-- Los textos en español dicen «línea de comandos».
+- Los textos en español dicen “línea de comandos”.
 
 - `tools/zenodo.py`: la descripción del depósito es ahora el README entero
   de la etiqueta, en HTML. El borrador recibe además el colaborador (el

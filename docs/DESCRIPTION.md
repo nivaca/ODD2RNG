@@ -6,12 +6,12 @@ schema the way oXygen does, without opening oXygen.  Nicolas Vaughan made
 it in November 2026 for the schemas of the SMTrad project, whose editions
 are checked against the RELAX NG generated from an ODD.
 
-ODD2RNG is free software, under the GNU General Public License, version
-3 or later.  What it runs with keeps its own licence: Python under the PSF
-License, saxonche (SaxonC-HE) under the Mozilla Public License 2.0, the
-TEI Stylesheets under BSD-2-Clause or CC-BY-SA-3.0, and the TEI source
-under BSD-2-Clause or CC-BY-3.0.  None of them is copied into the program.  The full list,
-with what is used to test it, is in `docs/THIRD-PARTY.md`.
+ODD2RNG is free software, under the GNU General Public License, version 3 or
+later.  What it runs with keeps its own licence: Python under the PSF
+License, saxonche (SaxonC-HE) under the Mozilla Public License 2.0, the TEI
+Stylesheets under BSD-2-Clause or CC-BY-SA-3.0, and the TEI source under
+BSD-2-Clause or CC-BY-3.0.  None of them is copied into the program.  The
+full list, with what is used to test it, is in `docs/THIRD-PARTY.md`.
 
 Nicolas Vaughan is Associate Professor of Literature at the School of Arts
 and Humanities of the Universidad de los Andes, Bogotá, Colombia.
@@ -167,10 +167,12 @@ the order of the command line, the environment and the file.  A
 conversion takes about five seconds.  The program has three files, about
 560 lines.
 
-Version 1.1 turned those checks into a test suite of 15 tests, which run
-on GitHub at every push and every Monday with a fresh clone of the TEI
-Stylesheets, so that a change upstream shows up within a week.  The
-suite converts a small ODD for real, which takes about a second, and
-checks the schema against a valid and an invalid document with lxml.
-The same version added `--about`, which says which Python, saxonche,
-configuration file, Stylesheets and TEI source the program would use.
+Version 1.1 turned those checks into a test suite of 15 tests, which run on
+GitHub at every push and every Monday with a new clone of the TEI
+Stylesheets, so that a change upstream shows up within a week.  The suite
+converts a small ODD for real, which takes about a second, and checks the
+schema against a valid and an invalid document with lxml.  The same version
+added `--about`, which says which Python, saxonche, configuration file,
+Stylesheets and TEI source the program would use.  With those of the output,
+the release tools and the deposit on Zenodo, there are now 49 tests, in
+three files.

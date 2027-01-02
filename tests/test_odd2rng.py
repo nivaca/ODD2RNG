@@ -109,12 +109,12 @@ class TestInformation(Base):
     def test_version(self):
         code, out, _ = self.run_script("--version")
         self.assertEqual(code, 0)
-        self.assertRegex(out.strip(), r"^odd2rng\.py \d+\.\d+$")
+        self.assertRegex(out.strip(), r"^odd2rng\.py \d+(\.\d+)+$")
 
     def test_about(self):
         code, out, _ = self.run_script("--about")
         self.assertEqual(code, 0)
-        self.assertRegex(out.splitlines()[0], r"^odd2rng\.py \d+\.\d+$")
+        self.assertRegex(out.splitlines()[0], r"^odd2rng\.py \d+(\.\d+)+$")
         for expected in ("Nicolas Vaughan <nicolasvaughan@proton.me>",
                          "GNU General Public License", "https://github.com/nivaca/ODD2RNG",
                          "Python:", "saxonche:", str(self.config / "config.toml"),

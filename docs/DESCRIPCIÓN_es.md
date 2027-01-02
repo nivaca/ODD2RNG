@@ -1,10 +1,10 @@
-# ODD2RNG 1.6: descripción
+# ODD2RNG 1.6.1: descripción
 
 ## Análisis
 
 ODD2RNG es una orden, `odd2rng.py`, que convierte un ODD de TEI en su esquema RELAX NG como lo hace oXygen, sin abrir oXygen. Fue hecha en noviembre de 2026 para los esquemas del proyecto SMTrad, cuyas ediciones se validan contra el RELAX NG generado a partir de un ODD. Es software libre, bajo la Licencia Pública General de GNU, versión 3 o posterior. Lo que usa conserva su licencia: Python, la de la PSF; saxonche (SaxonC-HE), la Mozilla Public License 2.0; las TEI Stylesheets, BSD-2-Clause o CC-BY-SA-3.0, y la fuente de TEI, BSD-2-Clause o CC-BY-3.0. La lista completa, con lo que se usa para probarlo, está en `docs/THIRD-PARTY_es.md`.
 
-Hasta entonces, cada cambio en el esquema smed obligaba a abrir el ODD en oXygen y ejecutar su transformación «TEI ODD to RELAX NG XML». Los requisitos eran tres. El esquema tenía que salir igual que el de oXygen, para que nada cambiara en las ediciones ni en las herramientas que lo leen (py-schematron, VS Code, Emacs y el propio oXygen). Tenía que poder hacerse desde la terminal, con una sola orden y desde cualquier carpeta. Y no podía dejar archivos sueltos en el repositorio del esquema ni un esquema a medio escribir que otro programa pudiera leer en ese momento.
+Hasta entonces, cada cambio en el esquema smed obligaba a abrir el ODD en oXygen y ejecutar su transformación “TEI ODD to RELAX NG XML”. Los requisitos eran tres. El esquema tenía que salir igual que el de oXygen, para que nada cambiara en las ediciones ni en las herramientas que lo leen (py-schematron, VS Code, Emacs y el propio oXygen). Tenía que poder hacerse desde la terminal, con una sola orden y desde cualquier carpeta. Y no podía dejar archivos sueltos en el repositorio del esquema ni un esquema a medio escribir que otro programa pudiera leer en ese momento.
 
 ## Diseño
 
@@ -21,7 +21,7 @@ Dónde están las TEI Stylesheets se decide en este orden: la línea de comandos
 
 ## Implementación
 
-Antes de escribir el programa, los dos pasos se ejecutaron a mano con Saxon y el resultado se comparó con el esquema que oXygen acababa de generar: era idéntico salvo por una línea, la fecha del comentario de cabecera («Schema generated from ODD source …»). A partir de ahí el script se limitó a repetir eso, con dos diferencias deliberadas.
+Antes de escribir el programa, los dos pasos se ejecutaron a mano con Saxon y el resultado se comparó con el esquema que oXygen acababa de generar: era idéntico salvo por una línea, la fecha del comentario de cabecera (“Schema generated from ODD source …”). A partir de ahí el script se limitó a repetir eso, con dos diferencias deliberadas.
 
 ### Lo que viene de oXygen
 
@@ -31,7 +31,7 @@ Todo lo que la conversión hace viene del escenario de oXygen: los dos pasos, la
 
 oXygen escribe el ODD expandido junto al ODD, como `NOMBRE.processedodd`, y lo borra al final; así se explicaba un archivo que se había visto aparecer un momento junto al ODD mientras oXygen estaba abierto. `odd2rng.py` lo escribe en una carpeta temporal. Y el esquema se escribe primero en un archivo temporal que después reemplaza al anterior, de modo que un editor o un validador nunca leen medio esquema.
 
-La última línea de la salida dice si el esquema cambió aparte de la fecha: «It is new», «The schema changed» o «Unchanged apart from the generation date», y en este último caso no hay nada que valga la pena guardar en git. Para saberlo, el script lee el esquema anterior sin su línea de fecha antes de generar el nuevo, y después compara.
+La última línea de la salida dice si el esquema cambió aparte de la fecha: “It is new”, “The schema changed” o “Unchanged apart from the generation date”, y en este último caso no hay nada que valga la pena guardar en git. Para saberlo, el script lee el esquema anterior sin su línea de fecha antes de generar el nuevo, y después compara.
 
 ### Configuración
 
@@ -50,10 +50,11 @@ El instalador y la configuración se probaron en carpetas desechables (con `ODD2
 La versión 1.1 convirtió esas comprobaciones en un conjunto de 15 pruebas, que corren en GitHub en cada *push* y cada lunes con un clon recién hecho de las TEI Stylesheets, de modo que un cambio en ellas aparece en menos de una semana. Las pruebas convierten de verdad un ODD pequeño, lo que tarda alrededor de un segundo, y comprueban el esquema con lxml frente a un documento válido y otro que no lo es. La misma versión añadió `--about`, que dice qué Python, qué saxonche, qué archivo de configuración y qué Stylesheets y fuente de TEI usaría el programa.
 
 
-Desde la versión 1.5 el esquema nuevo conserva los permisos del que reemplaza (antes quedaba siempre en 600, como el archivo temporal donde se escribe); un archivo sin `<schemaSpec>` se rechaza antes de correr las hojas de estilo, y un resultado sin `<grammar>` no reemplaza el esquema; y si este solo cambió en la fecha, el archivo anterior se queda como estaba y solo se le pone la hora de ahora, de modo que git no ve cambios. Las pruebas son ahora 45, en tres archivos. Con las TEI Stylesheets de la rama de desarrollo (7.62.0a), cualquier ODD con una fuente de P5 anterior a la 4.11.0 da un esquema roto, por un cambio en la lectura de `attRef`; se informó a TEI (TEIC/Stylesheets#831), y conviene usar una versión publicada.
+Desde la versión 1.5 el esquema nuevo conserva los permisos del que reemplaza (antes quedaba siempre en 600, como el archivo temporal donde se escribe); un archivo sin `<schemaSpec>` se rechaza antes de correr las hojas de estilo, y un resultado sin `<grammar>` no reemplaza el esquema; y si este solo cambió en la fecha, el archivo anterior se queda como estaba y solo se le pone la hora de ahora, de modo que git no ve cambios. Las pruebas son ahora 49, en tres archivos. Con las TEI Stylesheets de la rama de desarrollo (7.62.0a), cualquier ODD con una fuente de P5 anterior a la 4.11.0 da un esquema roto, por un cambio en la lectura de `attRef`; se informó a TEI (TEIC/Stylesheets#831), y conviene usar una versión publicada.
+
 ## Plataforma
 
-Funciona en Linux. Necesita Python 3.14 o superior con saxonche, las TEI Stylesheets (un clon del repositorio del Consorcio TEI o la copia de oXygen) y la fuente de TEI, `p5subset.xml`, que viene en un clon de las Stylesheets y en oXygen, y también se puede descargar del sitio de TEI. No necesita oXygen ni Java.
+Funciona en Linux. Necesita Python 3.14 o posterior con saxonche, las TEI Stylesheets (un clon del repositorio del Consorcio TEI o la copia de oXygen) y la fuente de TEI, `p5subset.xml`, que viene en un clon de las Stylesheets y en oXygen, y también se puede descargar del sitio de TEI. No necesita oXygen ni Java.
 
 El archivo de configuración tiene ubicaciones previstas para macOS (`~/Library/Application Support/odd2rng/`) y Windows (`%APPDATA%\odd2rng\`), pero allí no se ha probado. No necesita internet.
 

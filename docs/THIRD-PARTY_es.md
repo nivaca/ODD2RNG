@@ -18,7 +18,7 @@ Con qué corre el programa
 | [TEI Stylesheets](https://github.com/TEIC/Stylesheets): `odds/odd2odd.xsl`, `profiles/default/rng/to.xsl`, `odds/odd2relax.xsl` y las hojas que importan | Expanden el ODD y lo convierten en RELAX NG.  No se distribuyen con ODD2RNG: el usuario indica una copia, la de oXygen o un clon | Doble licencia: BSD-2-Clause o Creative Commons Atribución-CompartirIgual 3.0 (CC-BY-SA-3.0), a elección del usuario |
 | La fuente de [TEI P5](https://github.com/TEIC/TEI), `p5subset.xml` | Las Guías de TEI contra las que se expande el ODD; viene con las TEI Stylesheets o se indica aparte | Doble licencia: BSD-2-Clause o Creative Commons Atribución 3.0 (CC-BY-3.0) |
 
-oXygen XML Editor, cuya transformación «TEI ODD to RELAX NG XML» reproduce
+oXygen XML Editor, cuya transformación “TEI ODD to RELAX NG XML” reproduce
 ODD2RNG, no es software libre y no hace falta para usarlo; solo se empleó
 para comparar los esquemas.
 

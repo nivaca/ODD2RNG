@@ -2,7 +2,7 @@
 
 *(Español: [README_es.md](README_es.md))*
 
-**Version 1.6** (`odd2rng.py --version`)
+**Version 1.6.1** (`odd2rng.py --version`)
 
 `odd2rng.py` turns a TEI ODD into its RELAX NG schema from the command line.
 It runs the same two transformations, with the same parameters, as oXygen's
@@ -71,9 +71,9 @@ stylesheets = "~/dev/TEI/Stylesheets"
 ```
 
 A relative path in the file is taken from the file's folder. The command
-line wins over the environment variables `TEI_STYLESHEETS` and
-`TEI_P5SUBSET`, and these win over the file. `odd2rng.py --show-config`
-shows the file and the locations in use.
+line goes before the environment variables `TEI_STYLESHEETS` and
+`TEI_P5SUBSET`, and these before the file. `odd2rng.py --show-config` shows
+the file and the locations in use.
 
 ## Usage
 
@@ -125,29 +125,27 @@ only difference is the date in the header.
 python3 tools/test.py
 ```
 
-runs the tests at once, each file in a process of its own, as many at a
-time as there are processors (`-j N` changes it; `-v` shows each file as
-it ends); `python3 -m unittest discover -s tests -v` runs them one after
-the other. The tests of the program (`tests/test_odd2rng.py`) run in a
-temporary folder, with a
-configuration of their own, so your settings change nothing: the
-configuration file and the order of the locations, `--about` and
+runs the tests at once, each file in a process of its own, as many at a time
+as there are processors (`-j N` changes it; `-v` shows each file as it
+ends); `python3 -m unittest discover -s tests -v` runs them one after the
+other. The tests of the program (`tests/test_odd2rng.py`) run in a temporary
+folder, with a configuration of their own, so your settings change nothing:
+the configuration file and the order of the locations, `--about` and
 `--show-config`, the error messages, and real conversions of a small ODD
 (the schema, a second run that finds it unchanged, `-o`, a changed ODD, a
 broken one). The conversions need the TEI Stylesheets with
-`source/p5subset.xml`, from `ODD2RNG_TEST_STYLESHEETS` or your
-configuration file; checking the schema against documents needs lxml.
-Without them those tests are skipped. On GitHub they run at every push and
-every Monday, with a clone of the Stylesheets, so none is skipped.
+`source/p5subset.xml`, from `ODD2RNG_TEST_STYLESHEETS` or your configuration
+file; checking the schema against documents needs lxml. Without them those
+tests are skipped. On GitHub they run at every push and every Monday, with a
+clone of the Stylesheets, so none is skipped.
 
 `python3 tools/release.py` releases the version in `odd2rng.py`, with the
 notes of `CHANGELOG.md`: it runs the tests, makes the zip, tags, pushes to
-GitHub, makes the release there and checks the downloads
-(`--dry-run` stops before tagging). The zip, its signature and `SHA256SUMS`
-are made in `build/release/`, and the deposit for Zenodo in `build/zenodo/`;
-both are deleted at the end, once everything is published. It is the release
-script of
-[py-schematron](https://github.com/nivaca/py-schematron), which knows
+GitHub, makes the release there and checks the downloads (`--dry-run` stops
+before tagging). The zip, its signature and `SHA256SUMS` are made in
+`build/release/`, and the deposit for Zenodo in `build/zenodo/`; both are
+deleted at the end, once everything is published. It is the release script
+of [py-schematron](https://github.com/nivaca/py-schematron), which knows
 this repository too.
 
 ## License

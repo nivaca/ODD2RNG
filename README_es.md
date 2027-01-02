@@ -2,7 +2,7 @@
 
 *(English: [README.md](README.md))*
 
-**Versión 1.6** (`odd2rng.py --version`)
+**Versión 1.6.1** (`odd2rng.py --version`)
 
 `odd2rng.py` convierte un ODD de TEI en su esquema RELAX NG desde la línea de
 comandos. Ejecuta las mismas dos transformaciones, con los mismos parámetros,
@@ -14,8 +14,9 @@ fecha de generación del comentario de cabecera.
 odd2rng.py smed-schema.xml          # escribe out/smed-schema.rng, como oXygen
 ```
 
-Cómo se hizo se cuenta en [`docs/DESCRIPCIÓN_es.md`](docs/DESCRIPCIÓN_es.md); el
-software libre que usa, con la licencia de cada uno, está en
+Cómo se hizo se cuenta en
+[`docs/DESCRIPCIÓN_es.md`](docs/DESCRIPCIÓN_es.md); el software libre que
+usa, con la licencia de cada uno, está en
 [`docs/THIRD-PARTY_es.md`](docs/THIRD-PARTY_es.md).
 
 ## Requisitos
@@ -33,7 +34,7 @@ software libre que usa, con la licencia de cada uno, está en
 ```sh
 git clone https://github.com/nivaca/ODD2RNG.git
 cd ODD2RNG
-python3 -m pip install --user saxonche      # si tu python3 no la tiene
+python3 -m pip install --user saxonche      # si python3 no la tiene
 python3 odd2rng-install.py --stylesheets ~/dev/TEI/Stylesheets
 ```
 
@@ -86,10 +87,10 @@ odd2rng.py --about
 | Opción | Significado |
 |---|---|
 | `ODD` | El ODD que se convierte |
-| `-o`, `--output RNG` | Dónde escribir el esquema; por defecto, `out/NOMBRE.rng` junto al ODD, como oXygen |
+| `-o`, `--output RNG` | Dónde escribir el esquema; por omisión, `out/NOMBRE.rng` junto al ODD, como oXygen |
 | `--stylesheets CARPETA` | La carpeta de las TEI Stylesheets, en lugar de la configurada |
 | `--p5subset ARCHIVO` | La fuente de TEI, en lugar de la configurada |
-| `--lang IDIOMA` | Idioma de la documentación del esquema (por defecto, `en`) |
+| `--lang IDIOMA` | Idioma de la documentación del esquema (por omisión, `en`) |
 | `--show-config` | Muestra el archivo de configuración y las ubicaciones en uso |
 | `--about` | Qué es el programa, quién lo hizo, su licencia y sus repositorios, y con qué corre aquí: Python, saxonche y Saxon, el archivo de configuración, las TEI Stylesheets y la fuente de TEI |
 
@@ -99,8 +100,9 @@ caso no hay nada que valga la pena guardar en git.
 
 ## Cómo funciona
 
-El escenario de oXygen es una construcción de Ant (`stylesheet/rng/build-to.xml`
-en su marco de TEI) con dos pasos, que `odd2rng.py` ejecuta con Saxon:
+El escenario de oXygen es una construcción de Ant
+(`stylesheet/rng/build-to.xml` en su marco de TEI) con dos pasos, que
+`odd2rng.py` ejecuta con Saxon:
 
 1. `odds/odd2odd.xsl` expande el ODD contra la fuente de TEI, con `lang`,
    `defaultSource` (la fuente de TEI), `verbose` y `currentDirectory`;
@@ -125,20 +127,20 @@ las TEI Stylesheets del propio oXygen (7.60.0) y con un clon más reciente
 python3 tools/test.py
 ```
 
-corre las pruebas a la vez, cada archivo en un proceso propio, tantos a la
-vez como procesadores haya (`-j N` lo cambia; `-v` muestra cada archivo a
-medida que termina); `python3 -m unittest discover -s tests -v` las corre
-una tras otra. Las del programa (`tests/test_odd2rng.py`) corren en una
-carpeta temporal, con una
-configuración propia, de modo que tus ajustes no cambian nada: el archivo de
-configuración y el orden de las ubicaciones, `--about` y `--show-config`,
-los mensajes de error y conversiones reales de un ODD pequeño (el esquema,
-una segunda pasada que lo encuentra sin cambios, `-o`, un ODD modificado,
-uno roto). Las conversiones necesitan las TEI Stylesheets con
-`source/p5subset.xml`, de `ODD2RNG_TEST_STYLESHEETS` o de tu archivo de
-configuración; comprobar el esquema con documentos necesita lxml. Sin ellos,
-esas pruebas se saltan. En GitHub corren en cada *push* y cada lunes, con un
-clon de las Stylesheets, así que ninguna se salta.
+corre las pruebas, cada archivo en un proceso propio, tantos a la vez como
+procesadores haya (`-j N` lo cambia; `-v` muestra cada archivo a medida que
+termina); `python3 -m unittest discover -s tests -v` las corre una tras
+otra. Las del programa (`tests/test_odd2rng.py`) corren en una carpeta
+temporal, con una configuración propia, de modo que los ajustes de quien las
+corre no cambian nada: el archivo de configuración y el orden de las
+ubicaciones, `--about` y `--show-config`, los mensajes de error y
+conversiones reales de un ODD pequeño (el esquema, una segunda pasada que lo
+encuentra sin cambios, `-o`, un ODD modificado, uno roto). Las conversiones
+necesitan las TEI Stylesheets con `source/p5subset.xml`, de
+`ODD2RNG_TEST_STYLESHEETS` o del archivo de configuración; comprobar el
+esquema con documentos necesita lxml. Sin ellos, esas pruebas se saltan. En
+GitHub corren en cada *push* y cada lunes, con un clon de las Stylesheets,
+así que ninguna se salta.
 
 `python3 tools/release.py` publica la versión de `odd2rng.py`, con las notas
 de `CHANGELOG.md`: corre las pruebas, hace el zip, etiqueta, sube a GitHub,
